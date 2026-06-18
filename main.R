@@ -12,7 +12,6 @@ source("avG.R")
   x.m<-yourdata
   # yourdata is the p-variate time series, which should be a p X n matrix 
   p<-nrow(x.m); n<-ncol(x.m)
-  m.l<-floor(0.5*n^(1/3)); m.u<-floor(5*n^(1/3)); beta.v<-n^(1/3)
   alpha<-1; zeta<-10^4
   varsigma2.v<-10^2*n^(-2/3)*p^(-4)
   lambda.v<-2*pi*10/n 
@@ -20,9 +19,11 @@ source("avG.R")
   ################################################################
   yn.a<-dft.f(x.m,n,p)
   #######################
+  beta.v<-m.opt(lambda.v,yn.a,n,p)
+  m.l<-max(2,floor(0.5*beta.v)); m.u<-3*beta.v 
     m.a<-numeric(n.it - burnin)
     S_sum<-matrix(0,p,p)
-    m.v<-20; S.v<-diag(p)
+    m.v<-beta.v; S.v<-diag(p)
     Delta2.v<-matrix(rexp(p^2),nr=p); diag(Delta2.v)<-0; Xi.v<-rAV(Delta2.v,p)
     Tau2.v<-matrix(rexp(p^2),nr=p); diag(Tau2.v)<-0; Eta.v<-rAV(Tau2.v,p)
     ###
